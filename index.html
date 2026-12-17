@@ -3,522 +3,309 @@
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ConvertMoney | Conversor de Moedas</title>
-<meta name="description" content="Converte mais de 150 moedas gratuitamente com o ConvertMoney.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConvertMoney</title>
 <style>
 *{box-sizing:border-box}
-:root{
- --navy:#101c32;
- --green:#12b886;
- --bg:#f4f7fb;
- --muted:#758198;
- --border:#e7ebf1;
-}
-body{
- margin:0;
- font-family:Inter,Arial,sans-serif;
- background:var(--bg);
- color:var(--navy);
-}
-header{
- background:var(--navy);
- color:white;
- padding:20px 7%;
- display:flex;
- justify-content:space-between;
- align-items:center;
-}
-.logo{font-size:25px;font-weight:800;letter-spacing:-1px}
-.logo span{color:#35d6a0}
-nav{display:flex;gap:25px;align-items:center}
-nav a{color:#d0d8e6;text-decoration:none;font-size:14px}
-nav a:hover{color:#35d6a0}
-.hero{
- background:linear-gradient(130deg,#101c32,#193b50);
- color:white;
- padding:65px 20px 110px;
- text-align:center;
-}
-.hero h1{font-size:42px;margin:0 0 15px}
-.hero p{color:#c1d0df;font-size:16px}
-.tag{
- display:inline-block;
- background:#193d43;
- color:#5ce4b4;
- padding:8px 15px;
- border-radius:30px;
- font-size:12px;
- margin-bottom:22px;
-}
-main{
- max-width:900px;
- margin:-65px auto 60px;
- padding:0 18px;
-}
-.converter{
- background:white;
- border-radius:22px;
- padding:32px;
- box-shadow:0 15px 50px #10213b15;
-}
-.converter h2{margin:0 0 8px;font-size:23px}
-.description{color:var(--muted);font-size:14px;margin-bottom:28px}
-.fields{
- display:grid;
- grid-template-columns:1fr 55px 1fr;
- gap:14px;
- align-items:end;
-}
-label{
- display:block;
- font-size:12px;
- font-weight:bold;
- color:var(--muted);
- margin-bottom:10px;
-}
-input,select{
- width:100%;
- height:55px;
- padding:0 14px;
- border:1px solid var(--border);
- border-radius:11px;
- background:#fff;
- color:var(--navy);
- font-size:16px;
- outline:none;
-}
-input:focus,select:focus{border-color:var(--green)}
-.swap{
- width:45px;height:45px;
- border:1px solid var(--border);
- border-radius:50%;
- background:#edfaf5;
- color:#0e9e71;
- font-size:23px;
- cursor:pointer;
- margin-bottom:5px;
-}
-.convert{
- width:100%;
- height:57px;
- margin-top:25px;
- border:0;
- border-radius:12px;
- background:var(--green);
- color:white;
- font-size:16px;
- font-weight:bold;
- cursor:pointer;
- transition:.2s;
-}
-.convert:hover{background:#0d9e72;transform:translateY(-1px)}
-.result{
- display:none;
- margin-top:25px;
- padding:24px;
- border-radius:14px;
- background:#edfaf5;
- text-align:center;
-}
-.result small{color:#64766f}
-.result strong{
- display:block;
- color:#07996d;
- font-size:36px;
- margin:10px 0;
- overflow-wrap:anywhere;
-}
-#rate{font-size:13px;color:#64766f}
-.status{
- text-align:center;
- margin:18px 0 0;
- color:var(--muted);
- font-size:12px;
-}
-.section{
- background:white;
- margin-top:25px;
- border-radius:18px;
- padding:25px;
-}
-.section h2{font-size:20px;margin-top:0}
-.section p{color:var(--muted);font-size:14px}
-.rate-list{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
-}
-.rate-card{
- background:#f7f9fc;
- padding:17px;
- border-radius:12px;
-}
-.rate-card span{color:var(--muted);font-size:12px}
-.rate-card strong{display:block;font-size:19px;margin-top:8px}
-<section class="section" id="history">footer{
- background:var(--navy);
- color:#aab8ca;
- padding:35px 20px;
- text-align:center;
- font-size:13px;
-}
-footer strong{color:#35d6a0}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#14213a}
+header{background:#101c32;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:bold}
+.logo span{color:#12b886}
+nav a{color:white;text-decoration:none;margin-left:20px}
+.hero{background:linear-gradient(130deg,#101c32,#176078);color:white;text-align:center;padding:65px 15px 100px}
+.hero h1{font-size:40px}
+.hero p{color:#d1dfeb}
+main{max-width:850px;margin:-55px auto 50px;padding:0 15px}
+.card{background:white;border-radius:18px;padding:28px;margin-bottom:22px;box-shadow:0 8px 30px #0000000c}
+h2{margin-top:0}
+.fields{display:grid;grid-template-columns:1fr 45px 1fr;gap:12px;align-items:end}
+label{display:block;color:#758198;font-size:12px;font-weight:bold;margin:12px 0}
+input,select{width:100%;padding:14px;border:1px solid #dce3ed;border-radius:9px;font-size:16px;background:white}
+button{cursor:pointer}
+.swap{height:43px;border:0;border-radius:50%;background:#e5f8f0;color:#12b886;font-size:23px}
+.convert{width:100%;background:#12b886;color:white;border:0;border-radius:9px;padding:16px;font-size:16px;font-weight:bold;margin-top:22px}
+.result{display:none;background:#eaf9f3;padding:22px;border-radius:12px;margin-top:20px;text-align:center}
+.result strong{display:block;font-size:30px;color:#07966c;margin:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rate{background:#f1f5f9;padding:16px;border-radius:10px}
+.rate span{color:#758198;font-size:13px}
+.rate strong{display:block;margin-top:9px}
+footer{text-align:center;background:#101c32;color:white;padding:30px}
+canvas{width:100%;height:250px}
+.periods{display:flex;gap:10px;margin:15px 0}
+.periods button{border:0;padding:10px 15px;border-radius:8px;background:#e5f8f0}
+.status{text-align:center;color:#758198;font-size:12px;margin-top:15px}
 @media(max-width:600px){
- header{padding:18px}
- nav{gap:12px}
- nav a{font-size:12px}
- .hero{padding:48px 15px 95px}
- .hero h1{font-size:31px}
- .converter{padding:22px 17px}
- .fields{grid-template-columns:1fr 42px 1fr;gap:7px}
- input,select{font-size:13px;padding:0 7px}
- .swap{width:38px;height:38px}
- .rate-list{grid-template-columns:1fr 1fr}
- .result strong{font-size:27px}
-}
-
-.chartBtn{
-  background:#e9f8f2;
-  color:#078d68;
-  border:1px solid #d5eee4;
-  border-radius:9px;
-  padding:11px 17px;
-  cursor:pointer;
-  font-weight:bold;
-}
-.chartBtn:hover{
-  background:#12b886;
-  color:white;
-}
-#history canvas{
-  display:block;
-  max-width:100%;
+ header{padding:18px;flex-wrap:wrap}
+ nav a{margin-left:8px;font-size:12px}
+ .hero h1{font-size:30px}
+ .card{padding:18px}
+ .grid{grid-template-columns:1fr 1fr}
+ .fields{gap:6px;grid-template-columns:1fr 35px 1fr}
+ input,select{font-size:13px;padding:10px}
 }
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">Convert<span>Money.</span></div>
- <nav>
-  <a href="#converter">Conversor</a>
-  <a href="#rates">Cotações</a>
- </nav>
+<div class="logo">Convert<span>Money.</span></div>
+<nav>
+<a href="#converter">Conversor</a>
+<a href="#rates">Moedas</a>
+<a href="#history">Histórico</a>
+</nav>
 </header>
 
 <section class="hero">
- <div class="tag">🌍 CONVERSÃO DE MOEDAS GRATUITA</div>
- <h1>O mundo das moedas,<br>mais simples.</h1>
- <p>Converte moedas internacionais de forma rápida e fácil.</p>
+<h1>O mundo das moedas,<br>mais simples.</h1>
+<p>Converte moedas internacionais de forma rápida e gratuita.</p>
 </section>
 
 <main>
- <section class="converter" id="converter">
-  <h2>Conversor de moedas</h2>
-  <p class="description">Escolhe as moedas e indica o valor que pretendes converter.</p>
 
-  <div class="fields">
-   <div>
-    <label for="amount">QUANTIDADE</label>
-    <input id="amount" type="number" min="0" step="any" value="100">
-    <label for="from" style="margin-top:20px">DE</label>
-    <select id="from"></select>
-   </div>
+<section class="card" id="converter">
+<h2>💱 Conversor de moedas</h2>
+<p>Escolhe as moedas e introduz o valor.</p>
 
-   <button class="swap" onclick="swap()" title="Trocar moedas">⇄</button>
+<div class="fields">
+<div>
+<label>QUANTIDADE</label>
+<input id="amount" type="number" value="100" min="0">
+<label>DE</label>
+<select id="from"></select>
+</div>
 
-   <div>
-    <label>MOEDA DE DESTINO</label>
-    <div style="height:55px;display:flex;align-items:center;color:#758198;font-size:13px">Converter para</div>
-    <label for="to" style="margin-top:20px">PARA</label>
-    <select id="to"></select>
-   </div>
-  </div>
+<button class="swap" id="swap">⇄</button>
 
-  <button class="convert" onclick="convert()">Converter agora →</button>
+<div>
+<label>PARA</label>
+<select id="to"></select>
+</div>
+</div>
 
-  <div class="result" id="resultBox" aria-live="polite">
-   <small>RESULTADO DA CONVERSÃO</small>
-   <strong id="result">—</strong>
-   <div id="rate"></div>
-  </div>
-  <p class="status" id="status">A carregar taxas de câmbio...</p>
- </section>
+<button class="convert" id="convert">Converter agora →</button>
 
- <section class="section" id="rates">
-  <h2>🌎 Moedas populares</h2>
-  <p>Taxas de referência face ao euro (EUR).</p>
-  <div class="rate-list" id="popular">
-   <div class="rate-card">A carregar...</div>
-  </div>
- </section>
+<div class="result" id="resultBox">
+<span>RESULTADO</span>
+<strong id="result">—</strong>
+<p id="rate"></p>
+</div>
+<p class="status" id="status">A carregar moedas...</p>
+</section>
+
+<section class="card" id="rates">
+<h2>🌍 Moedas populares</h2>
+<p>Taxas de referência face ao euro.</p>
+<div class="grid" id="popular"></div>
+</section>
+
+<section class="card" id="history">
+<h2>📈 Histórico de câmbio</h2>
+<div class="periods">
+<button data-days="7">7 dias</button>
+<button data-days="30">30 dias</button>
+<button data-days="90">90 dias</button>
+</div>
+<div class="fields">
+<select id="chartBase"><option>EUR</option><option>USD</option><option>GBP</option></select>
+<select id="chartQuote"><option>USD</option><option>EUR</option><option>GBP</option><option>JPY</option><option>BRL</option></select>
+</div>
+<p class="status" id="chartStatus"></p>
+<canvas id="chart"></canvas>
+</section>
+
+<section class="card">
+<h2>ℹ️ Sobre o ConvertMoney</h2>
+<p>O ConvertMoney é um conversor de moedas gratuito para todos. Consulta taxas de câmbio internacionais e faz conversões de forma simples.</p>
+<p>As taxas são indicativas e podem diferir das taxas aplicadas pelos bancos.</p>
+</section>
+
 </main>
 
-
-<section class="section" id="history">
-  <h2>📈 Evolução das moedas</h2>
-  <p>Consulta a evolução histórica das taxas de câmbio.</p>
-
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin:20px 0">
-    <button onclick="loadChart(7)" class="chartBtn">7 dias</button>
-    <button onclick="loadChart(30)" class="chartBtn">30 dias</button>
-    <button onclick="loadChart(90)" class="chartBtn">90 dias</button>
-  </div>
-
-  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:15px">
-    <select id="chartBase">
-      <option>EUR</option>
-      <option>USD</option>
-      <option>GBP</option>
-    </select>
-    <select id="chartQuote">
-      <option>USD</option>
-      <option>EUR</option>
-      <option>GBP</option>
-      <option>JPY</option>
-      <option>BRL</option>
-      <option>CHF</option>
-    </select>
-  </div>
-
-  <div id="chartStatus" class="status">A preparar gráfico...</div>
-  <div style="width:100%;overflow:hidden">
-    <canvas id="historyChart" style="width:100%;height:260px"></canvas>
-  </div>
-  <p class="status">Fonte: Frankfurter · Taxas históricas de referência.</p>
-</section>
 <footer>
- <strong>ConvertMoney.</strong><br><br>
- O teu conversor de moedas gratuito.<br><br>
- © 2026 ConvertMoney. Todos os direitos reservados.<br><br>
- As taxas apresentadas são indicativas e podem não corresponder às taxas praticadas pelos bancos.
+<strong>ConvertMoney.</strong>
+<p>O teu conversor de moedas gratuito.</p>
+<p>© 2026 ConvertMoney</p>
 </footer>
 
 <script>
-const from=document.getElementById("from");
-const to=document.getElementById("to");
-const amount=document.getElementById("amount");
-const result=document.getElementById("result");
-const rate=document.getElementById("rate");
-const status=document.getElementById("status");
-const resultBox=document.getElementById("resultBox");
-
+const $=id=>document.getElementById(id);
 let cache={};
+let chartData=[];
+let days=7;
 
 async function getRates(currency){
  if(!cache[currency]){
-  const response=await fetch(
-   "https://open.er-api.com/v6/latest/"+currency
-  );
-  if(!response.ok)throw Error("Erro de ligação");
+  const response=await fetch("https://open.er-api.com/v6/latest/"+currency);
+  if(!response.ok)throw Error("Erro");
   const data=await response.json();
-  if(data.result!=="success")throw Error("Erro nas taxas");
+  if(data.result!=="success")throw Error("Erro");
   cache[currency]=data;
  }
  return cache[currency];
 }
 
-function format(value){
- return value.toLocaleString("pt-PT",{
-  minimumFractionDigits:2,
-  maximumFractionDigits:4
- });
+function format(n){
+ return n.toLocaleString("pt-PT",{minimumFractionDigits:2,maximumFractionDigits:4});
 }
 
 async function convert(){
- const value=Number(amount.value);
- const base=from.value;
- const target=to.value;
+ const amount=Number($("amount").value);
+ const from=$("from").value;
+ const to=$("to").value;
+ $("resultBox").style.display="block";
 
- resultBox.style.display="block";
-
- if(amount.value===""||!Number.isFinite(value)||value<0){
-  result.textContent="Valor inválido";
-  rate.textContent="";
+ if($("amount").value===""||!Number.isFinite(amount)||amount<0){
+  $("result").textContent="Introduz um valor válido.";
   return;
  }
 
- result.textContent="A calcular...";
- rate.textContent="";
+ $("result").textContent="A calcular...";
 
  try{
-  const data=await getRates(base);
-  const exchange=data.rates[target];
-  if(!exchange)throw Error("Moeda indisponível");
-
-  result.textContent=format(value*exchange)+" "+target;
-  rate.textContent="1 "+base+" = "+exchange.toFixed(5)+" "+target;
-  status.textContent="Última atualização: "+data.time_last_update_utc;
- }catch(error){
-  result.textContent="Não foi possível converter";
-  status.textContent="Verifica a Internet e tenta novamente.";
+  const data=await getRates(from);
+  const rate=data.rates[to];
+  $("result").textContent=format(amount*rate)+" "+to;
+  $("rate").textContent="1 "+from+" = "+rate.toFixed(5)+" "+to;
+  $("status").textContent="Atualizado: "+data.time_last_update_utc;
+ }catch(e){
+  $("result").textContent="Erro ao carregar as taxas. Tenta novamente.";
  }
 }
 
-function swap(){
- const old=from.value;
- from.value=to.value;
- to.value=old;
- convert();
-}
-
-async function init(){
+async function loadCurrencies(){
  try{
   const data=await getRates("EUR");
   const currencies=Object.keys(data.rates).sort();
-
-  currencies.forEach(currency=>{
-   from.add(new Option(currency,currency));
-   to.add(new Option(currency,currency));
+  currencies.forEach(c=>{
+   $("from").add(new Option(c,c));
+   $("to").add(new Option(c,c));
   });
-
-  from.value="EUR";
-  to.value="USD";
-
-  status.textContent="Moedas disponíveis: "+currencies.length;
+  $("from").value="EUR";
+  $("to").value="USD";
   await convert();
-
-  const popular=["USD","GBP","CHF","JPY","BRL","CAD","AUD","PLN"];
-  const container=document.getElementById("popular");
-  container.innerHTML="";
-
-  popular.forEach(currency=>{
-   const value=data.rates[currency];
-   if(!value)return;
-
-   const card=document.createElement("div");
-   card.className="rate-card";
-
-   const label=document.createElement("span");
-   label.textContent="1 EUR para "+currency;
-
-   const number=document.createElement("strong");
-   number.textContent=value.toFixed(4)+" "+currency;
-
-   card.append(label,number);
-   container.appendChild(card);
-  });
-
- }catch(error){
-  status.textContent="Não foi possível carregar as taxas. Atualiza a página.";
-  document.getElementById("popular").textContent="Cotações indisponíveis.";
+  await popular();
+  await history(7);
+ }catch(e){
+  $("status").textContent="Não foi possível carregar as moedas.";
  }
 }
 
+async function popular(){
+ const data=await getRates("EUR");
+ const list=["USD","GBP","CHF","JPY","BRL","CAD","AUD","PLN"];
+ $("popular").innerHTML="";
+ list.forEach(c=>{
+  const box=document.createElement("div");
+  box.className="rate";
+  const name=document.createElement("span");
+  name.textContent="EUR → "+c;
+  const value=document.createElement("strong");
+  value.textContent=data.rates[c].toFixed(4)+" "+c;
+  box.append(name,value);
+  $("popular").append(box);
+ });
+}
 
-async function loadChart(days=30){
- const base=document.getElementById("chartBase").value;
- const quote=document.getElementById("chartQuote").value;
- const status=document.getElementById("chartStatus");
- const canvas=document.getElementById("historyChart");
+async function history(n){
+ days=n;
+ const base=$("chartBase").value;
+ const quote=$("chartQuote").value;
+ if(base===quote)return;
 
- if(base===quote){
-  status.textContent="Escolhe duas moedas diferentes.";
-  return;
- }
-
- status.textContent="A carregar histórico...";
+ $("chartStatus").textContent="A carregar histórico...";
 
  try{
   const end=new Date();
   const start=new Date();
-  start.setDate(start.getDate()-days);
-
+  start.setDate(start.getDate()-n);
   const date=d=>d.toISOString().slice(0,10);
 
-  const url=`https://api.frankfurter.dev/v2/rates?from=${date(start)}&to=${date(end)}&base=${base}&quotes=${quote}`;
-
+  const url="https://api.frankfurter.dev/v2/rates?from="+date(start)+"&to="+date(end)+"&base="+base+"&quotes="+quote;
   const response=await fetch(url);
-  if(!response.ok)throw Error("Erro na API");
-
+  if(!response.ok)throw Error();
   const data=await response.json();
+  chartData=data.filter(x=>Number.isFinite(x.rate)).sort((a,b)=>a.date.localeCompare(b.date));
 
-  const points=data
-   .filter(x=>Number.isFinite(x.rate))
-   .sort((a,b)=>a.date.localeCompare(b.date));
+  if(chartData.length<2)throw Error();
 
-  if(points.length<2)throw Error("Histórico insuficiente");
-
-  const ctx=canvas.getContext("2d");
-  const width=canvas.clientWidth;
-  const height=260;
-  const ratio=window.devicePixelRatio||1;
-
-  canvas.width=width*ratio;
-  canvas.height=height*ratio;
-  ctx.scale(ratio,ratio);
-
-  const left=48,right=15,top=20,bottom=35;
-  const chartWidth=width-left-right;
-  const chartHeight=height-top-bottom;
-
-  const values=points.map(p=>p.rate);
-  const min=Math.min(...values);
-  const max=Math.max(...values);
-  const range=max-min||max*0.01||1;
-  const low=min-range*0.12;
-  const high=max+range*0.12;
-
-  const x=i=>left+i/(points.length-1)*chartWidth;
-  const y=v=>top+(high-v)/(high-low)*chartHeight;
-
-  ctx.clearRect(0,0,width,height);
-  ctx.font="11px Arial";
-  ctx.fillStyle="#758198";
-  ctx.strokeStyle="#e7ebf1";
-
-  for(let i=0;i<=4;i++){
-   const val=low+(high-low)*i/4;
-   const py=y(val);
-   ctx.beginPath();
-   ctx.moveTo(left,py);
-   ctx.lineTo(width-right,py);
-   ctx.stroke();
-   ctx.fillText(val.toFixed(3),2,py-4);
-  }
-
-  ctx.beginPath();
-  points.forEach((p,i)=>{
-   if(i===0)ctx.moveTo(x(i),y(p.rate));
-   else ctx.lineTo(x(i),y(p.rate));
-  });
-  ctx.lineTo(x(points.length-1),height-bottom);
-  ctx.lineTo(x(0),height-bottom);
-  ctx.closePath();
-  ctx.fillStyle="rgba(18,184,134,0.12)";
-  ctx.fill();
-
-  ctx.beginPath();
-  points.forEach((p,i)=>{
-   if(i===0)ctx.moveTo(x(i),y(p.rate));
-   else ctx.lineTo(x(i),y(p.rate));
-  });
-  ctx.strokeStyle="#12b886";
-  ctx.lineWidth=3;
-  ctx.stroke();
-
-  ctx.fillStyle="#758198";
-  ctx.fillText(points[0].date,left,height-10);
-  ctx.textAlign="right";
-  ctx.fillText(points[points.length-1].date,width-right,height-10);
-  ctx.textAlign="left";
-
-  const change=((values[values.length-1]-values[0])/values[0])*100;
-
-  status.textContent=
-   `1 ${base} = ${values[values.length-1].toFixed(5)} ${quote} · Variação: ${change>=0?"+":""}${change.toFixed(2)}%`;
-
- }catch(error){
-  status.textContent="Não foi possível carregar o histórico. Tenta novamente.";
+  drawChart();
+  const first=chartData[0].rate;
+  const last=chartData[chartData.length-1].rate;
+  const change=((last-first)/first)*100;
+  $("chartStatus").textContent="1 "+base+" = "+last.toFixed(5)+" "+quote+" | Variação: "+change.toFixed(2)+"%";
+ }catch(e){
+  $("chartStatus").textContent="Não foi possível carregar o histórico.";
  }
 }
 
-document.getElementById("chartBase").addEventListener("change",()=>loadChart());
-document.getElementById("chartQuote").addEventListener("change",()=>loadChart());
-window.addEventListener("resize",()=>loadChart());
-loadChart(30);
-init();
+function drawChart(){
+ const canvas=$("chart");
+ const w=canvas.clientWidth||600;
+ const h=250;
+ const ratio=window.devicePixelRatio||1;
+ canvas.width=w*ratio;
+ canvas.height=h*ratio;
+ const ctx=canvas.getContext("2d");
+ ctx.scale(ratio,ratio);
+
+ const values=chartData.map(x=>x.rate);
+ if(values.length<2)return;
+ const min=Math.min(...values);
+ const max=Math.max(...values);
+ const range=max-min||max*.01;
+ const low=min-range*.15;
+ const high=max+range*.15;
+ const left=55,right=15,top=15,bottom=30;
+ const x=i=>left+i/(values.length-1)*(w-left-right);
+ const y=v=>top+(high-v)/(high-low)*(h-top-bottom);
+
+ ctx.clearRect(0,0,w,h);
+ ctx.strokeStyle="#e0e6ed";
+ ctx.fillStyle="#758198";
+ ctx.font="11px Arial";
+
+ for(let i=0;i<=4;i++){
+  const v=low+(high-low)*i/4;
+  ctx.beginPath();
+  ctx.moveTo(left,y(v));
+  ctx.lineTo(w-right,y(v));
+  ctx.stroke();
+  ctx.fillText(v.toFixed(3),2,y(v)-3);
+ }
+
+ ctx.beginPath();
+ values.forEach((v,i)=>i===0?ctx.moveTo(x(i),y(v)):ctx.lineTo(x(i),y(v)));
+ ctx.strokeStyle="#12b886";
+ ctx.lineWidth=3;
+ ctx.stroke();
+ ctx.fillText(chartData[0].date,left,h-8);
+ ctx.textAlign="right";
+ ctx.fillText(chartData[chartData.length-1].date,w-right,h-8);
+ ctx.textAlign="left";
+}
+
+$("convert").addEventListener("click",convert);
+$("swap").addEventListener("click",()=>{
+ const old=$("from").value;
+ $("from").value=$("to").value;
+ $("to").value=old;
+ convert();
+});
+$("amount").addEventListener("input",()=>{
+ if($("amount").value!=="")convert();
+});
+document.querySelectorAll(".periods button").forEach(button=>{
+ button.addEventListener("click",()=>{
+  history(Number(button.dataset.days));
+ });
+});
+$("chartBase").addEventListener("change",()=>history(days));
+$("chartQuote").addEventListener("change",()=>history(days));
+window.addEventListener("resize",drawChart);
+
+loadCurrencies();
 </script>
 </body>
 </html>
