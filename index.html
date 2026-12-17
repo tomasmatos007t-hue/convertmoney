@@ -255,6 +255,39 @@ footer strong{color:#35d6a0}
  </section>
 </main>
 
+
+<section class="section" id="history">
+  <h2>📈 Evolução das moedas</h2>
+  <p>Consulta a evolução histórica das taxas de câmbio.</p>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin:20px 0">
+    <button onclick="loadChart(7)" class="chartBtn">7 dias</button>
+    <button onclick="loadChart(30)" class="chartBtn">30 dias</button>
+    <button onclick="loadChart(90)" class="chartBtn">90 dias</button>
+  </div>
+
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:15px">
+    <select id="chartBase">
+      <option>EUR</option>
+      <option>USD</option>
+      <option>GBP</option>
+    </select>
+    <select id="chartQuote">
+      <option>USD</option>
+      <option>EUR</option>
+      <option>GBP</option>
+      <option>JPY</option>
+      <option>BRL</option>
+      <option>CHF</option>
+    </select>
+  </div>
+
+  <div id="chartStatus" class="status">A preparar gráfico...</div>
+  <div style="width:100%;overflow:hidden">
+    <canvas id="historyChart" style="width:100%;height:260px"></canvas>
+  </div>
+  <p class="status">Fonte: Frankfurter · Taxas históricas de referência.</p>
+</section>
 <footer>
  <strong>ConvertMoney.</strong><br><br>
  O teu conversor de moedas gratuito.<br><br>
