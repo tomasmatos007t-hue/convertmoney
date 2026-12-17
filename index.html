@@ -156,7 +156,7 @@ input:focus,select:focus{border-color:var(--green)}
 }
 .rate-card span{color:var(--muted);font-size:12px}
 .rate-card strong{display:block;font-size:19px;margin-top:8px}
-footer{
+<section class="section" id="history">footer{
  background:var(--navy);
  color:#aab8ca;
  padding:35px 20px;
@@ -176,6 +176,24 @@ footer strong{color:#35d6a0}
  .swap{width:38px;height:38px}
  .rate-list{grid-template-columns:1fr 1fr}
  .result strong{font-size:27px}
+}
+
+.chartBtn{
+  background:#e9f8f2;
+  color:#078d68;
+  border:1px solid #d5eee4;
+  border-radius:9px;
+  padding:11px 17px;
+  cursor:pointer;
+  font-weight:bold;
+}
+.chartBtn:hover{
+  background:#12b886;
+  color:white;
+}
+#history canvas{
+  display:block;
+  max-width:100%;
 }
 </style>
 </head>
@@ -355,6 +373,118 @@ async function init(){
  }
 }
 
+
+async function loadChart(days=30){
+ const base=document.getElementById("chartBase").value;
+ const quote=document.getElementById("chartQuote").value;
+ const status=document.getElementById("chartStatus");
+ const canvas=document.getElementById("historyChart");
+
+ if(base===quote){
+  status.textContent="Escolhe duas moedas diferentes.";
+  return;
+ }
+
+ status.textContent="A carregar histórico...";
+
+ try{
+  const end=new Date();
+  const start=new Date();
+  start.setDate(start.getDate()-days);
+
+  const date=d=>d.toISOString().slice(0,10);
+
+  const url=`https://api.frankfurter.dev/v2/rates?from=${date(start)}&to=${date(end)}&base=${base}&quotes=${quote}`;
+
+  const response=await fetch(url);
+  if(!response.ok)throw Error("Erro na API");
+
+  const data=await response.json();
+
+  const points=data
+   .filter(x=>Number.isFinite(x.rate))
+   .sort((a,b)=>a.date.localeCompare(b.date));
+
+  if(points.length<2)throw Error("Histórico insuficiente");
+
+  const ctx=canvas.getContext("2d");
+  const width=canvas.clientWidth;
+  const height=260;
+  const ratio=window.devicePixelRatio||1;
+
+  canvas.width=width*ratio;
+  canvas.height=height*ratio;
+  ctx.scale(ratio,ratio);
+
+  const left=48,right=15,top=20,bottom=35;
+  const chartWidth=width-left-right;
+  const chartHeight=height-top-bottom;
+
+  const values=points.map(p=>p.rate);
+  const min=Math.min(...values);
+  const max=Math.max(...values);
+  const range=max-min||max*0.01||1;
+  const low=min-range*0.12;
+  const high=max+range*0.12;
+
+  const x=i=>left+i/(points.length-1)*chartWidth;
+  const y=v=>top+(high-v)/(high-low)*chartHeight;
+
+  ctx.clearRect(0,0,width,height);
+  ctx.font="11px Arial";
+  ctx.fillStyle="#758198";
+  ctx.strokeStyle="#e7ebf1";
+
+  for(let i=0;i<=4;i++){
+   const val=low+(high-low)*i/4;
+   const py=y(val);
+   ctx.beginPath();
+   ctx.moveTo(left,py);
+   ctx.lineTo(width-right,py);
+   ctx.stroke();
+   ctx.fillText(val.toFixed(3),2,py-4);
+  }
+
+  ctx.beginPath();
+  points.forEach((p,i)=>{
+   if(i===0)ctx.moveTo(x(i),y(p.rate));
+   else ctx.lineTo(x(i),y(p.rate));
+  });
+  ctx.lineTo(x(points.length-1),height-bottom);
+  ctx.lineTo(x(0),height-bottom);
+  ctx.closePath();
+  ctx.fillStyle="rgba(18,184,134,0.12)";
+  ctx.fill();
+
+  ctx.beginPath();
+  points.forEach((p,i)=>{
+   if(i===0)ctx.moveTo(x(i),y(p.rate));
+   else ctx.lineTo(x(i),y(p.rate));
+  });
+  ctx.strokeStyle="#12b886";
+  ctx.lineWidth=3;
+  ctx.stroke();
+
+  ctx.fillStyle="#758198";
+  ctx.fillText(points[0].date,left,height-10);
+  ctx.textAlign="right";
+  ctx.fillText(points[points.length-1].date,width-right,height-10);
+  ctx.textAlign="left";
+
+  const change=((values[values.length-1]-values[0])/values[0])*100;
+
+  status.textContent=
+   `1 ${base} = ${values[values.length-1].toFixed(5)} ${quote} · Variação: ${change>=0?"+":""}${change.toFixed(2)}%`;
+
+ }catch(error){
+  status.textContent="Não foi possível carregar o histórico. Tenta novamente.";
+ }
+}
+
+document.getElementById("chartBase").addEventListener("change",()=>loadChart());
+document.getElementById("chartQuote").addEventListener("change",()=>loadChart());
+window.addEventListener("resize",()=>loadChart());
+loadChart(30);
 init();
 </script>
 </body>
