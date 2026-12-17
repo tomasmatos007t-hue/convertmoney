@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ConvertMoney - Conversor de Moedas</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f6fb;
+  color:#172033;
+}
+header{
+  background:#101d35;
+  color:white;
+  padding:22px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{font-size:25px;font-weight:bold}
+.logo span{color:#39d6a0}
+header small{color:#c6d0df}
+main{
+  max-width:650px;
+  margin:65px auto;
+  padding:20px;
+}
+h1{text-align:center;font-size:34px}
+.subtitle{text-align:center;color:#718096;margin-bottom:35px}
+.converter{
+  background:white;
+  border-radius:20px;
+  padding:30px;
+  box-shadow:0 12px 40px #17203312;
+}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0}
+input,select{
+  width:100%;
+  padding:16px;
+  border:1px solid #dce3ed;
+  border-radius:10px;
+  font-size:17px;
+  background:white;
+  color:#172033;
+}
+.swap{
+  display:block;
+  margin:14px auto;
+  border:0;
+  background:#e9f8f2;
+  color:#159b70;
+  border-radius:50%;
+  width:45px;height:45px;
+  font-size:22px;
+  cursor:pointer;
+}
+button.convert{
+  width:100%;
+  margin-top:22px;
+  padding:17px;
+  border:0;
+  border-radius:10px;
+  background:#13aa7b;
+  color:white;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:hover{opacity:.9}
+.result{
+  margin-top:22px;
+  background:#f0faf6;
+  padding:20px;
+  border-radius:12px;
+  text-align:center;
+}
+.result strong{
+  display:block;
+  font-size:30px;
+  color:#109b70;
+  margin:10px;
+}
+.info{text-align:center;color:#8490a2;font-size:12px;margin-top:18px}
+footer{text-align:center;color:#8490a2;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Convert<span>Money</span></div>
+  <small>Conversor gratuito de moedas</small>
+</header>
+
+<main>
+  <h1>Conversor de Moedas</h1>
+  <p class="subtitle">Converte moedas de todo o mundo de forma simples e gratuita.</p>
+
+  <div class="converter">
+    <label for="amount">QUANTIDADE</label>
+    <input id="amount" type="number" value="100" min="0" step="any">
+
+    <label for="from">DE</label>
+    <select id="from"></select>
+
+    <button class="swap" onclick="swapCurrencies()" title="Trocar moedas">⇅</button>
+
+    <label for="to">PARA</label>
+    <select id="to"></select>
+
+    <button class="convert" onclick="convert()">CONVERTER MOEDA</button>
+
+    <div class="result" aria-live="polite">
+      <div>Resultado da conversão</div>
+      <strong id="result">—</strong>
+      <div id="rate"></div>
+    </div>
+
+    <p class="info" id="status">A preparar conversor...</p>
+  </div>
+</main>
+
+<footer>
+  © 2026 ConvertMoney · Conversão de moedas gratuita
+</footer>
+
+<script>
+const from = document.getElementById("from");
+const to = document.getElementById("to");
+const amount = document.getElementById("amount");
+const result = document.getElementById("result");
+const rateText = document.getElementById("rate");
+const statusText = document.getElementById("status");
+
+let ratesCache = {};
+
+async function loadCurrencies(){
+  try{
+    const response = await fetch(
+      "https://open.er-api.com/v6/latest/EUR"
+    );
+    const data = await response.json();
+
+    if(data.result !== "success") throw new Error();
+
+    const currencies = Object.keys(data.rates).sort();
+
+    currencies.forEach(currency=>{
+      from.add(new Option(currency,currency));
+      to.add(new Option(currency,currency));
+    });
+
+    from.value = "EUR";
+    to.value = "USD";
+
+    statusText.textContent = "Moedas carregadas com sucesso.";
+    await convert();
+  }catch(error){
+    statusText.textContent =
+      "Não foi possível carregar as moedas. Tenta novamente.";
+  }
+}
+
+async function convert(){
+  const value = Number(amount.value);
+  const base = from.value;
+  const target = to.value;
+
+  if(!Number.isFinite(value) || value < 0){
+    result.textContent = "Valor inválido";
+    return;
+  }
+
+  result.textContent = "A calcular...";
+  rateText.textContent = "";
+
+  try{
+    if(!ratesCache[base]){
+      const response = await fetch(
+        `https://open.er-api.com/v6/latest/${base}`
+      );
+      const data = await response.json();
+
+      if(data.result !== "success") throw new Error();
+
+      ratesCache[base] = data;
+    }
+
+    const data = ratesCache[base];
+    const exchangeRate = data.rates[target];
+    const converted = value * exchangeRate;
+
+    result.textContent = converted.toLocaleString("pt-PT",{
+      minimumFractionDigits:2,
+      maximumFractionDigits:4
+    }) + " " + target;
+
+    rateText.textContent =
+      `1 ${base} = ${exchangeRate.toFixed(5)} ${target}`;
+
+    statusText.textContent =
+      "Taxas atualizadas: " + data.time_last_update_utc;
+
+  }catch(error){
+    result.textContent = "Erro na conversão";
+    statusText.textContent =
+      "Verifica a ligação à Internet e tenta novamente.";
+  }
+}
+
+function swapCurrencies(){
+  const previous = from.value;
+  from.value = to.value;
+  to.value = previous;
+  convert();
+}
+
+loadCurrencies();
+</script>
+</body>
+</html>
